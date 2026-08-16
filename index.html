@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="ky" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="seo-title">Айша-Эне медресеси | Кыздар үчүн диний билим</title>
+    <meta name="description" id="seo-desc" content="«Айша-Эне» медресеси — кыздар үчүн диний жана дүйнөлүк билимди айкалыштырган заманбап билим берүү борбору.">
+    <meta name="keywords" content="медресе, Айша-Эне, кыздар үчүн медресе, Ат-Башы, диний билим, билим, ыйман, тарбия">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- EmailJS Library (https://www.emailjs.com) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <style>
+        :root {
+            --cream: #FAF7F2;
+            --beige: #F3ECE1;
+            --deep-green: #1B3B2B;
+            --forest-green: #2C533F;
+            --soft-gold: #C5A059;
+            --gold-hover: #B08C45;
+            --text-dark: #2A2A2A;
+            --text-muted: #5A655E;
+            --white: #FFFFFF;
+            --shadow-sm: 0 4px 12px rgba(27, 59, 43, 0.05);
+            --shadow-md: 0 8px 24px rgba(27, 59, 43, 0.08);
+            --shadow-lg: 0 16px 32px rgba(27, 59, 43, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 70px; /* Space for mobile bottom bar */
+        }
+
+        @media (min-width: 992px) {
+            body { padding-bottom: 0; }
+        }
+
+        /* Typography */
+        .arabic-title {
+            font-family: 'Amiri', serif;
+            color: var(--soft-gold);
+            font-size: 2.5rem;
+            line-height: 1.2;
+            direction: rtl;
+        }
+
+        h1, h2, h3 {
+            color: var(--deep-green);
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Islamic Ornament Pattern Background */
+        .pattern-bg {
+            background-color: var(--cream);
+            background-image: radial-gradient(var(--soft-gold) 0.5px, transparent 0.5px), radial-gradient(var(--soft-gold) 0.5px, var(--cream) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-opacity: 0.1;
+        }
+
+        /* Header / Sticky Nav */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--deep-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-gold);
+            font-size: 1.4rem;
+            border: 2px solid var(--soft-gold);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text span:first-child {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            color: var(--soft-gold);
+            line-height: 1;
+        }
+
+        .logo-text span:last-child {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--deep-green);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 24px;
+            list-style: none;
+        }
+
+        @media (min-width: 992px) {
+            .nav-links { display: flex; align-items: center; }
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--soft-gold);
+        }
+
+        .lang-switcher {
+            display: flex;
+            background: var(--beige);
+            padding: 4px;
+            border-radius: 30px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .lang-btn {
+            border: none;
+            background: none;
+            padding: 6px 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            background: var(--deep-green);
+            color: var(--soft-gold);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Mobile Nav Toggle */
+        .mobile-toggle {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--deep-green);
+            cursor: pointer;
+        }
+
+        @media (min-width: 992px) {
+            .mobile-toggle { display: none; }
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: var(--cream);
+            border-bottom: 2px solid var(--soft-gold);
+            padding: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+        }
+
+        .mobile-menu.open { display: flex; }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--deep-green);
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--beige);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 80px 0 60px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(250,247,242,0.9) 0%, rgba(243,236,225,0.95) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 18px;
+            background: rgba(197, 160, 89, 0.15);
+            border: 1px solid var(--soft-gold);
+            border-radius: 50px;
+            color: var(--deep-green);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1.arabic-title {
+            font-size: 3.2rem;
+            margin-bottom: 5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--deep-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 580px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--deep-green);
+            color: var(--soft-gold);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--forest-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-whatsapp:hover {
+            background: #20ba5a;
+            transform: translateY(-2px);
+        }
+
+        /* Arch Image Frame */
+        .arch-frame {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            height: 520px;
+            border-top-left-radius: 220px;
+            border-top-right-radius: 220px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            overflow: hidden;
+            border: 6px solid var(--soft-gold);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .arch-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--soft-gold);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* About Section */
+        .about-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .about-card { grid-template-columns: 1.2fr 0.8fr; }
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--soft-gold);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Education / Program Section */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .edu-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            border-top: 4px solid var(--soft-gold);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .edu-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(197, 160, 89, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-green);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .edu-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        /* Why Us Section */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .why-card {
+            background: var(--beige);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .why-num {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(197, 160, 89, 0.15);
+            line-height: 1;
+        }
+
+        .why-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--deep-green);
+        }
+
+        /* Facilities Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 250px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(27, 59, 43, 0.85));
+            padding: 20px;
+            color: white;
+        }
+
+        .gallery-overlay h4 {
+            color: var(--soft-gold);
+            font-size: 1.1rem;
+        }
+
+        /* Documents Section */
+        .docs-list {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .doc-item:last-child {
+            border-bottom: none;
+        }
+
+        .doc-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(27, 59, 43, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-green);
+            flex-shrink: 0;
+        }
+
+        /* Application Form Section */
+        .form-container {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            max-width: 850px;
+            margin: 0 auto;
+            border: 2px solid var(--soft-gold);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .form-grid { grid-template-columns: 1fr 1fr; }
+            .form-group.full-width { grid-column: span 2; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--deep-green);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 12px 16px;
+            border: 1px solid #D1D5DB;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--soft-gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group input {
+            margin-top: 4px;
+        }
+
+        .checkbox-group label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .form-status {
+            display: none;
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            margin-top: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .form-status.success {
+            display: block;
+            background: #DEF7EC;
+            color: #03543F;
+            border: 1px solid #BCF0DA;
+        }
+
+        .form-status.error {
+            display: block;
+            background: #FDE8E8;
+            color: #9B1C1C;
+            border: 1px solid #F8B4B4;
+        }
+
+        /* Location & Map Section */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .location-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .location-info {
+            background: var(--white);
+            padding: 35px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-address {
+            font-size: 1.1rem;
+            margin: 20px 0;
+            color: var(--text-dark);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .map-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .map-btn {
+            padding: 10px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-google { background: #EA4335; color: white; }
+        .btn-yandex { background: #FC3F1D; color: white; }
+        .btn-2gis { background: #24C342; color: white; }
+
+        .map-frame {
+            height: 380px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--soft-gold);
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--beige);
+            color: var(--deep-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+        }
+
+        .contact-card a {
+            color: var(--deep-green);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .contact-card a:hover {
+            color: var(--soft-gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-green);
+            color: var(--white);
+            padding: 40px 0 20px;
+            text-align: center;
+            border-top: 3px solid var(--soft-gold);
+        }
+
+        .footer-logo {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--soft-gold);
+            margin-bottom: 10px;
+        }
+
+        .footer-sub {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 20px;
+        }
+
+        .footer-copy {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        /* Mobile Bottom Sticky Bar */
+        .mobile-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 12px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            border-top: 1px solid var(--beige);
+        }
+
+        @media (min-width: 992px) {
+            .mobile-bottom-bar { display: none; }
+        }
+
+        .bottom-bar-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--deep-green);
+            font-size: 0.75rem;
+            font-weight: 600;
+            gap: 4px;
+        }
+
+        .bottom-bar-btn i {
+            font-size: 1.2rem;
+        }
+
+        .bottom-bar-btn.apply-btn {
+            color: var(--soft-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-mosque"></i></div>
+                <div class="logo-text">
+                    <span>مدرسة عائشة الأم</span>
+                    <span id="nav-logo-sub">«Айша-Эне» медресеси</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#hero" id="nav-home" class="active">Башкы бет</a></li>
+                <li><a href="#about" id="nav-about">Медресе жөнүндө</a></li>
+                <li><a href="#why" id="nav-why">Артыкчылыктар</a></li>
+                <li><a href="#edu" id="nav-edu">Шарттар</a></li>
+                <li><a href="#docs" id="nav-docs">Документтер</a></li>
+                <li><a href="#apply" id="nav-apply">Анкета</a></li>
+                <li><a href="#contact" id="nav-contact">Байланыш</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="switchLanguage('kg')">KG</button>
+                    <button class="lang-btn" onclick="switchLanguage('ru')">RU</button>
+                    <button class="lang-btn" onclick="switchLanguage('en')">EN</button>
+                </div>
+                <button class="mobile-toggle" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#hero" onclick="toggleMobileMenu()" id="m-nav-home">Башкы бет</a>
+            <a href="#about" onclick="toggleMobileMenu()" id="m-nav-about">Медресе жөнүндө</a>
+            <a href="#why" onclick="toggleMobileMenu()" id="m-nav-why">Артыкчылыктар</a>
+            <a href="#edu" onclick="toggleMobileMenu()" id="m-nav-edu">Шарттар</a>
+            <a href="#docs" onclick="toggleMobileMenu()" id="m-nav-docs">Документтер</a>
+            <a href="#apply" onclick="toggleMobileMenu()" id="m-nav-apply">Анкета</a>
+            <a href="#contact" onclick="toggleMobileMenu()" id="m-nav-contact">Байланыш</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero pattern-bg" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge" id="hero-keywords">БИЛИМ • ЫЙМАН • ТАРБИЯ</span>
+                <h1 class="arabic-title">مدرسة عائشة الأم</h1>
+                <div class="hero-subtitle" id="hero-subtitle">«Айша-Эне» медресеси</div>
+                <p class="hero-text" id="hero-text">“Кыздар үчүн диний жана дүйнөлүк билимди айкалыштырган заманбап билим берүү борбору.”</p>
+                <div class="hero-btns">
+                    <a href="#apply" class="btn btn-primary" id="hero-btn-apply"><i class="fa-solid fa-pen-to-square"></i> Кабыл алууга анкета толтуруу</a>
+                    <a href="https://wa.me/996707464227?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%AB%D0%B9%D1%88%D0%B0-%D0%AD%D0%BD%D0%B5%20%D0%BC%D0%B5%D0%B4%D1%80%D0%B5%D1%81%D0%B5%D1%81%D0%B8%20%D1%82%D1%83%D1%83%D1%80%D0%B0%D0%BB%D1%83%20%D0%BC%D0%B0%D0%B0%D0%BB%D1%8B%D0%BC%D0%B0%D1%82%20%D0%B0%D0%BB%D0%B3%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D1%82." target="_blank" class="btn btn-whatsapp" id="hero-btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp аркылуу жазуу</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="arch-frame">
+                    <img src="C:/users/amin/OneDrive/Изображения/медресе.jpeg" alt="Айша-Эне медресеси" onerror="this.src='https://images.unsplash.com/photo-1542816417-0983cbe82752?auto=format&fit=crop&w=800&q=80'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="about-title">Медресе жөнүндө</h2>
+            </div>
+            <div class="about-card">
+                <div class="about-text">
+                    <p id="about-p1">«Айша-Эне» медресеси — кыздарга диний жана дүйнөлүк билимди айкалыштырып берүүчү окуу жай.</p>
+                    <p id="about-p2">Диний окуу жай Кыргыз Республикасынын Дин иштери боюнча мамлекеттик комиссия тарабынан 2024-жылдын 16-майында катталган жана диний окуу жайларынын бирдиктүү эсептик тизмесине киргизилген.</p>
+                </div>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/MX0cmbNdjXw" title="Айша-Эне медресеси видео" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="edu" class="pattern-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="edu-title">Окуу программасы</h2>
+            </div>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3 id="edu-card1-t">Окуу мөөнөтү</h3>
+                    <p id="edu-card1-d">3 жыл</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                    <h3 id="edu-card2-t">Кабыл алуу</h3>
+                    <p id="edu-card2-d">9-, 10- жана 11-класстын базасында</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fa-solid fa-book-quran"></i></div>
+                    <h3 id="edu-card3-t">Сабактар</h3>
+                    <p id="edu-card3-d">Арап тили, фикх, тафсир, хадис, диний жана дүйнөлүк билимдер.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="why-title">Эмне үчүн «Айша-Эне»?</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <h3 id="why-1-t">1. Сапаттуу билим</h3>
+                    <p id="why-1-d">Заманбап билим берүү жана руханий тарбия.</p>
+                    <span class="why-num">01</span>
+                </div>
+                <div class="why-card">
+                    <h3 id="why-2-t">2. Заманбап шарттар</h3>
+                    <p id="why-2-d">Жатакана, окуу класстары жана бардык ыңгайлуу шарттар сиз үчүн.</p>
+                    <span class="why-num">02</span>
+                </div>
+                <div class="why-card">
+                    <h3 id="why-3-t">3. Тажрыйбалуу мугалимдер</h3>
+                    <p id="why-3-d">Илимий жана диний билимге ээ окутуучулар.</p>
+                    <span class="why-num">03</span>
+                </div>
+                <div class="why-card">
+                    <h3 id="why-4-t">4. Руханий тарбия</h3>
+                    <p id="why-4-d">Адеп-ахлак, ыйман жана мекенчилдик баалуулуктар.</p>
+                    <span class="why-num">04</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Gallery Section -->
+    <section id="facilities" class="pattern-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="fac-title">Шарттар жана Мүмкүнчүлүктөр</h2>
+                <p id="fac-desc">“Кыздар үчүн диний жана дүйнөлүк билимди айкалыштырган, заманбап шарттары бар медресебиз сиздерди күтөт!”</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="C:/users/amin/OneDrive/Изображения/WhatsApp Image 2026-08-16 at 10.06.07.jpeg" alt="Окуу класстары" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80'">
+                    <div class="gallery-overlay"><h4 id="g-1">Окуу класстары</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:/users/amin/OneDrive/Изображения/WhatsApp Image 2026-08-16 at 10.12.28.jpeg" alt="Жатакана" onerror="this.src='https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=600&q=80'">
+                    <div class="gallery-overlay"><h4 id="g-2">Жатакана</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:/Users/Amin/AppData/Local/Temp/codex-clipboard-80839afb-30eb-4bca-a657-6b30b915849e.png" alt="Китепкана" onerror="this.src='https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80'">
+                    <div class="gallery-overlay"><h4 id="g-3">Китепкана</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:/Users/Amin/AppData/Local/Temp/codex-clipboard-ac2c1d91-1f91-4750-ab2c-b08a8fae9ff8.png" alt="Намазкана" onerror="this.src='https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=600&q=80'">
+                    <div class="gallery-overlay"><h4 id="g-4">Намазкана</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:/Users/Amin/AppData/Local/Temp/codex-clipboard-cb8505d5-04f7-4a46-809b-1badd89f3102.png" alt="Тамактануу" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80'">
+                    <div class="gallery-overlay"><h4 id="g-5">Тамактануу</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:/users/amin/OneDrive/Изображения/медресе.jpeg" alt="Ыңгайлуу шарттар" onerror="this.src='https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=600&q=80'">
+                    <div class="gallery-overlay"><h4 id="g-6">Ыңгайлуу шарттар</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section id="docs">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="docs-title">Талап кылынган документтер</h2>
+            </div>
+            <div class="docs-list">
+                <div class="doc-item">
+                    <div class="doc-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <span id="doc-1">1. Паспорттун жана туулгандыгы тууралуу күбөлүктүн көчүрмөсү.</span>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-icon"><i class="fa-solid fa-certificate"></i></div>
+                    <span id="doc-2">2. Мектепти бүткөндүгү тууралуу аттестаттын жана тиркемесинин көчүрмөсү.</span>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-icon"><i class="fa-solid fa-file-medical"></i></div>
+                    <span id="doc-3">3. №086 медициналык маалымкат, флюорографиясы менен.</span>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-icon"><i class="fa-solid fa-image"></i></div>
+                    <span id="doc-4">4. 3×4 өлчөмүндөгү 6 даана сүрөт.</span>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-icon"><i class="fa-solid fa-house-user"></i></div>
+                    <span id="doc-5">5. Айыл өкмөттөн жана «Түндүк» тиркемесинен алынган жашаган жери тууралуу маалымкаттын көчүрмөсү.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form Section -->
+    <section id="apply" class="pattern-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="form-title">Кабыл алуу анкетасы</h2>
+            </div>
+            <div class="form-container">
+                <form id="admissionForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label id="lbl-fullname">Окуучунун аты-жөнү *</label>
+                            <input type="text" id="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-dob">Туулган күнү *</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-age">Жашы *</label>
+                            <input type="number" id="age" min="12" max="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-grade">Бүткөн классы *</label>
+                            <select id="grade" required>
+                                <option value="9">9-класс</option>
+                                <option value="10">10-класс</option>
+                                <option value="11">11-класс</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-school">Мектептин аталышы *</label>
+                            <input type="text" id="school" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-address">Дареги *</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-parent">Ата-энесинин аты-жөнү *</label>
+                            <input type="text" id="parent" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-parent-phone">Ата-энесинин телефону *</label>
+                            <input type="tel" id="parentPhone" placeholder="+996 ___ ___ ___" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label id="lbl-wa-phone">WhatsApp номери *</label>
+                            <input type="tel" id="waPhone" placeholder="+996 ___ ___ ___" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label id="lbl-msg">Кошумча билдирүү</label>
+                            <textarea id="message" rows="3"></textarea>
+                        </div>
+                        <div class="form-group full-width checkbox-group">
+                            <input type="checkbox" id="privacy" required>
+                            <label for="privacy" id="lbl-privacy">Жеке маалыматтарды иштетүүгө макулмун *</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 25px;" id="btn-submit">
+                        <i class="fa-solid fa-paper-plane"></i> Анкетаны жөнөтүү
+                    </button>
+                </form>
+                <div class="form-status" id="formStatus"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="loc-title">Биздин дарек</h2>
+            </div>
+            <div class="location-grid">
+                <div class="location-info">
+                    <h3>مدرسة عائشة الأم</h3>
+                    <div class="location-address">
+                        <i class="fa-solid fa-location-dot" style="color: var(--soft-gold); font-size: 1.5rem; margin-top: 4px;"></i>
+                        <span id="loc-address">Нарын облусу, Ат-Башы району, Ат-Башы айылы, И. Айылчиев көчөсү, №29/1.</span>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 10px;" id="loc-sub">Картадан көрүү жана багыт алуу:</p>
+                    <div class="map-buttons">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Нарын+облусу,+Ат-Башы+району,+Ат-Башы+айылы,+И.+Айылчиев+көчөсү,+29/1" target="_blank" class="map-btn btn-google"><i class="fa-brands fa-google"></i> Google Maps</a>
+                        <a href="https://yandex.ru/maps/?text=Нарын+облусу,+Ат-Башы+району,+Ат-Башы+айылы,+И.+Айылчиев+көчөсү,+29/1" target="_blank" class="map-btn btn-yandex"><i class="fa-solid fa-map-pin"></i> Yandex Maps</a>
+                        <a href="https://2gis.kg/search/Нарын+облусу,+Ат-Башы+району,+Ат-Башы+айылы,+И.+Айылчиев+көчөсү,+29/1" target="_blank" class="map-btn btn-2gis"><i class="fa-solid fa-location-arrow"></i> 2GIS</a>
+                    </div>
+                </div>
+                <div class="map-frame">
+                    <iframe src="https://maps.google.com/maps?q=Нарын%20облусу,%20Ат-Башы%20району,%20Ат-Башы%20айылы,%20И.%20Айылчиев%20көчөсү,%2029/1&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="pattern-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="contact-title">Байланыш</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <h3 id="c-p1-t">Телефондор</h3>
+                    <a href="tel:+996707464227">+996 707 464 227</a>
+                    <a href="tel:+996700464227">+996 700 464 227</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon" style="color: #25D366;"><i class="fa-brands fa-whatsapp"></i></div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/996707464227?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%AB%D0%B9%D1%88%D0%B0-%D0%AD%D0%BD%D0%B5%20%D0%BC%D0%B5%D0%B4%D1%80%D0%B5%D1%81%D0%B5%D1%81%D0%B8%20%D1%82%D1%83%D1%83%D1%80%D0%B0%D0%BB%D1%83%20%D0%BC%D0%B0%D0%B0%D0%BB%D1%8B%D0%BC%D0%B0%D1%82%20%D0%B0%D0%BB%D0%B3%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D1%82." target="_blank">+996 707 464 227</a>
+                    <a href="https://wa.me/996700464227?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%AB%D0%B9%D1%88%D0%B0-%D0%AD%D0%BD%D0%B5%20%D0%BC%D0%B5%D0%B4%D1%80%D0%B5%D1%81%D0%B5%D1%81%D0%B8%20%D1%82%D1%83%D1%83%D1%80%D0%B0%D0%BB%D1%83%20%D0%BC%D0%B0%D0%B0%D0%BB%D1%8B%D0%BC%D0%B0%D1%82%20%D0%B0%D0%BB%D0%B3%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D1%82." target="_blank">+996 700 464 227</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon" style="color: #E1306C;"><i class="fa-brands fa-instagram"></i></div>
+                    <h3>Instagram</h3>
+                    <a href="https://instagram.com/aisha_ene_medrese" target="_blank">@aisha_ene_medrese</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">مدرسة عائشة الأم</div>
+            <div class="footer-sub" id="footer-sub">«Айша-Эне» медресеси</div>
+            <div class="footer-copy">© 2026 Aisha-Ene Madrasah. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="mobile-bottom-bar">
+        <a href="tel:+996707464227" class="bottom-bar-btn">
+            <i class="fa-solid fa-phone"></i>
+            <span id="mb-call">Чалуу</span>
+        </a>
+        <a href="https://wa.me/996707464227" target="_blank" class="bottom-bar-btn" style="color: #25D366;">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="#apply" class="bottom-bar-btn apply-btn">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span id="mb-apply">Анкета</span>
+        </a>
+    </div>
+
+    <!-- JavaScript Translations & Logic -->
+    <script>
+        const translations = {
+            kg: {
+                seoTitle: "Айша-Эне медресеси | Кыздар үчүн диний билим",
+                seoDesc: "«Айша-Эне» медресеси — кыздар үчүн диний жана дүйнөлүк билимди айкалыштырган заманбап билим берүү борбору.",
+                navLogoSub: "«Айша-Эне» медресеси",
+                navHome: "Башкы бет",
+                navAbout: "Медресе жөнүндө",
+                navWhy: "Артыкчылыктар",
+                navEdu: "Шарттар",
+                navDocs: "Документтер",
+                navApply: "Анкета",
+                navContact: "Байланыш",
+                heroKeywords: "БИЛИМ • ЫЙМАН • ТАРБИЯ",
+                heroSubtitle: "«Айша-Эне» медресеси",
+                heroText: "“Кыздар үчүн диний жана дүйнөлүк билимди айкалыштырган заманбап билим берүү борбору.”",
+                heroBtnApply: '<i class="fa-solid fa-pen-to-square"></i> Кабыл алууга анкета толтуруу',
+                heroBtnWa: '<i class="fa-brands fa-whatsapp"></i> WhatsApp аркылуу жазуу',
+                aboutTitle: "Медресе жөнүндө",
+                aboutP1: "«Айша-Эне» медресеси — кыздарга диний жана дүйнөлүк билимди айкалыштырып берүүчү окуу жай.",
+                aboutP2: "Диний окуу жай Кыргыз Республикасынын Дин иштери боюнча мамлекеттик комиссия тарабынан 2024-жылдын 16-майында катталган жана диний окуу жайларынын бирдиктүү эсептик тизмесине киргизилген.",
+                eduTitle: "Окуу программасы",
+                eduCard1T: "Окуу мөөнөтү",
+                eduCard1D: "3 жыл",
+                eduCard2T: "Кабыл алуу",
+                eduCard2D: "9-, 10- жана 11-класстын базасында",
+                eduCard3T: "Сабактар",
+                eduCard3D: "Арап тили, фикх, тафсир, хадис, диний жана дүйнөлүк билимдер.",
+                whyTitle: "Эмне үчүн «Айша-Эне»?",
+                why1T: "1. Сапаттуу билим",
+                why1D: "Заманбап билим берүү жана руханий тарбия.",
+                why2T: "2. Заманбап шарттар",
+                why2D: "Жатакана, окуу класстары жана бардык ыңгайлуу шарттар сиз үчүн.",
+                why3T: "3. Тажрыйбалуу мугалимдер",
+                why3D: "Илимий жана диний билимге ээ окутуучулар.",
+                why4T: "4. Руханий тарбия",
+                why4D: "Адеп-ахлак, ыйман жана мекенчилдик баалуулуктар.",
+                facTitle: "Шарттар жана Мүмкүнчүлүктөр",
+                facDesc: "“Кыздар үчүн диний жана дүйнөлүк билимди айкалыштырган, заманбап шарттары бар медресебиз сиздерди күтөт!”",
+                g1: "Окуу класстары", g2: "Жатакана", g3: "Китепкана", g4: "Намазкана", g5: "Тамактануу", g6: "Ыңгайлуу шарттар",
+                docsTitle: "Талап кылынган документтер",
+                doc1: "1. Паспорттун жана туулгандыгы тууралуу күбөлүктүн көчүрмөсү.",
+                doc2: "2. Мектепти бүткөндүгү тууралуу аттестаттын жана тиркемесинин көчүрмөсү.",
+                doc3: "3. №086 медициналык маалымкат, флюорографиясы менен.",
+                doc4: "4. 3×4 өлчөмүндөгү 6 даана сүрөт.",
+                doc5: "5. Айыл өкмөттөн жана «Түндүк» тиркемесинен алынган жашаган жери тууралуу маалымкаттын көчүрмөсү.",
+                formTitle: "Кабыл алуу анкетасы",
+                lblFullname: "Окуучунун аты-жөнү *",
+                lblDob: "Туулган күнү *",
+                lblAge: "Жашы *",
+                lblGrade: "Бүткөн классы *",
+                lblSchool: "Мектептин аталышы *",
+                lblAddress: "Дареги *",
+                lblParent: "Ата-энесинин аты-жөнү *",
+                lblParentPhone: "Ата-энесинин телефону *",
+                lblWaPhone: "WhatsApp номери *",
+                lblMsg: "Кошумча билдирүү",
+                lblPrivacy: "Жеке маалыматтарды иштетүүгө макулмун *",
+                btnSubmit: '<i class="fa-solid fa-paper-plane"></i> Анкетаны жөнөтүү',
+                formSuccess: "Анкетаңыз ийгиликтүү кабыл алынды. Жакын арада сиз менен байланышабыз.",
+                formSending: "Анкета жөнөтүлүүдө...",
+                formError: "Анкетаны жөнөтүүдө ката кетти. Кийинчерээк кайталап көрүңүз.",
+                locTitle: "Биздин дарек",
+                locAddress: "Нарын облусу, Ат-Башы району, Ат-Башы айылы, И. Айылчиев көчөсү, №29/1.",
+                locSub: "Картадан көрүү жана багыт алуу:",
+                contactTitle: "Байланыш",
+                cP1T: "Телефондор",
+                footerSub: "«Айша-Эне» медресеси",
+                mbCall: "Чалуу",
+                mbApply: "Анкета",
+                waGreeting: "Ассаламу алейкум! «Айша-Эне» медресеси тууралуу маалымат алгым келет."
+            },
+            ru: {
+                seoTitle: "Медресе «Айша-Эне» | Религиозное образование для девушек",
+                seoDesc: "Медресе «Айша-Эне» — современный образовательный центр, объединяющий религиозное и светское образование для девушек.",
+                navLogoSub: "Медресе «Айша-Эне»",
+                navHome: "Главная",
+                navAbout: "О медресе",
+                navWhy: "Преимущества",
+                navEdu: "Условия",
+                navDocs: "Документы",
+                navApply: "Анкета",
+                navContact: "Контакты",
+                heroKeywords: "ЗНАНИЯ • ВЕРА • ВОСПИТАНИЕ",
+                heroSubtitle: "Медресе «Айша-Эне»",
+                heroText: "“Современный образовательный центр, объединяющий религиозное и светское образование для девушек.”",
+                heroBtnApply: '<i class="fa-solid fa-pen-to-square"></i> Заполнить анкету',
+                heroBtnWa: '<i class="fa-brands fa-whatsapp"></i> Написать в WhatsApp',
+                aboutTitle: "О медресе",
+                aboutP1: "Медресе «Айша-Эне» — образовательное учреждение для девушек, объединяющее религиозное и светское образование.",
+                aboutP2: "Религиозное учебное заведение зарегистрировано Государственной комиссией Кыргызской Республики по делам религий 16 мая 2024 года и включено в единый реестр религиозных образовательных учреждений.",
+                eduTitle: "Образовательная программа",
+                eduCard1T: "Срок обучения",
+                eduCard1D: "3 года",
+                eduCard2T: "Приём",
+                eduCard2D: "на базе 9, 10 и 11 классов",
+                eduCard3T: "Предметы",
+                eduCard3D: "арабский язык, фикх, тафсир, хадисы, религиозные и общеобразовательные дисциплины.",
+                whyTitle: "Почему «Айша-Эне»?",
+                why1T: "1. Качественное образование",
+                why1D: "Современное образование и духовное воспитание.",
+                why2T: "2. Современные условия",
+                why2D: "Общежитие, учебные классы и все необходимые удобства.",
+                why3T: "3. Опытные преподаватели",
+                why3D: "Преподаватели с религиозными и академическими знаниями.",
+                why4T: "4. Духовное воспитание",
+                why4D: "Нравственность, вера и патриотические ценности.",
+                facTitle: "Условия и Возможности",
+                facDesc: "“Наше медресе с современными условиями ждёт девушек, желающих объединить религиозное и светское образование!”",
+                g1: "Учебные классы", g2: "Общежитие", g3: "Библиотека", g4: "Молитвенная комната", g5: "Питание", g6: "Комфортные условия",
+                docsTitle: "Необходимые документы",
+                doc1: "1. Копии паспорта и свидетельства о рождении.",
+                doc2: "2. Копия аттестата об окончании школы и приложения к нему.",
+                doc3: "3. Медицинская справка формы №086 с флюорографией.",
+                doc4: "4. Шесть фотографий размером 3×4.",
+                doc5: "5. Копия справки о месте жительства от айыл окмоту и из приложения «Тундук».",
+                formTitle: "Анкета абитуриента",
+                lblFullname: "ФИО ученицы *",
+                lblDob: "Дата рождения *",
+                lblAge: "Возраст *",
+                lblGrade: "Оконченный класс *",
+                lblSchool: "Название школы *",
+                lblAddress: "Адрес *",
+                lblParent: "ФИО родителя *",
+                lblParentPhone: "Телефон родителя *",
+                lblWaPhone: "Номер WhatsApp *",
+                lblMsg: "Дополнительное сообщение",
+                lblPrivacy: "Согласен на обработку персональных данных *",
+                btnSubmit: '<i class="fa-solid fa-paper-plane"></i> Отправить анкету',
+                formSuccess: "Ваша анкета успешно принята. Мы свяжемся с вами в ближайшее время.",
+                formSending: "Отправка анкеты...",
+                formError: "Произошла ошибка при отправке анкеты. Попробуйте позже.",
+                locTitle: "Наш адрес",
+                locAddress: "Нарынская область, Ат-Башинский район, село Ат-Башы, улица И. Айылчиева, №29/1.",
+                locSub: "Посмотреть на карте:",
+                contactTitle: "Контакты",
+                cP1T: "Телефоны",
+                footerSub: "Медресе «Айша-Эне»",
+                mbCall: "Звонок",
+                mbApply: "Анкета",
+                waGreeting: "Ассаламу алейкум! Я хочу получить информацию о медресе «Айша-Эне»."
+            },
+            en: {
+                seoTitle: "Aisha-Ene Madrasah | Islamic Education for Girls",
+                seoDesc: "Aisha-Ene Madrasah is a modern educational center combining Islamic and general education for girls.",
+                navLogoSub: "Aisha-Ene Madrasah",
+                navHome: "Home",
+                navAbout: "About",
+                navWhy: "Advantages",
+                navEdu: "Facilities",
+                navDocs: "Documents",
+                navApply: "Application",
+                navContact: "Contact",
+                heroKeywords: "KNOWLEDGE • FAITH • VALUES",
+                heroSubtitle: "Aisha-Ene Madrasah",
+                heroText: "“A modern educational center combining Islamic and general education for girls.”",
+                heroBtnApply: '<i class="fa-solid fa-pen-to-square"></i> Apply Now',
+                heroBtnWa: '<i class="fa-brands fa-whatsapp"></i> Message on WhatsApp',
+                aboutTitle: "About Madrasah",
+                aboutP1: "Aisha-Ene Madrasah is an educational institution for girls that combines Islamic and general education.",
+                aboutP2: "The religious educational institution was registered by the State Commission for Religious Affairs of the Kyrgyz Republic on May 16, 2024, and was included in the unified register of religious educational institutions.",
+                eduTitle: "Educational Program",
+                eduCard1T: "Duration of study",
+                eduCard1D: "3 years",
+                eduCard2T: "Admission",
+                eduCard2D: "after grades 9, 10, or 11",
+                eduCard3T: "Subjects",
+                eduCard3D: "Arabic language, fiqh, tafsir, hadith, Islamic and general education subjects.",
+                whyTitle: "Why Aisha-Ene?",
+                why1T: "1. Quality Education",
+                why1D: "Modern education combined with spiritual development.",
+                why2T: "2. Modern Facilities",
+                why2D: "Dormitory, classrooms, and all essential amenities.",
+                why3T: "3. Experienced Teachers",
+                why3D: "Teachers with Islamic and academic knowledge.",
+                why4T: "4. Spiritual Development",
+                why4D: "Ethics, faith, and patriotic values.",
+                facTitle: "Facilities & Amenities",
+                facDesc: "“Our madrasah welcomes girls seeking to combine Islamic and general education in a modern, comfortable environment!”",
+                g1: "Classrooms", g2: "Dormitory", g3: "Library", g4: "Prayer Room", g5: "Meals", g6: "Comfortable Facilities",
+                docsTitle: "Required Documents",
+                doc1: "1. Copies of the passport and birth certificate.",
+                doc2: "2. A copy of the school graduation certificate and its transcript.",
+                doc3: "3. Medical certificate Form No. 086, including fluorography.",
+                doc4: "4. Six 3×4 cm photographs.",
+                doc5: "5. A copy of proof of residence from the local administration and the Tunduk application.",
+                formTitle: "Application Form",
+                lblFullname: "Student’s full name *",
+                lblDob: "Date of birth *",
+                lblAge: "Age *",
+                lblGrade: "Completed grade *",
+                lblSchool: "School name *",
+                lblAddress: "Address *",
+                lblParent: "Parent/guardian’s full name *",
+                lblParentPhone: "Parent’s phone number *",
+                lblWaPhone: "WhatsApp number *",
+                lblMsg: "Additional message",
+                lblPrivacy: "I consent to the processing of personal data *",
+                btnSubmit: '<i class="fa-solid fa-paper-plane"></i> Submit Application',
+                formSuccess: "Your application has been received successfully. We will contact you soon.",
+                formSending: "Submitting application...",
+                formError: "An error occurred while submitting the form. Please try again later.",
+                locTitle: "Our Location",
+                locAddress: "Naryn Region, At-Bashy District, At-Bashy Village, I. Ayylchiev Street, No. 29/1.",
+                locSub: "Find us on map:",
+                contactTitle: "Contact Us",
+                cP1T: "Phone numbers",
+                footerSub: "Aisha-Ene Madrasah",
+                mbCall: "Call",
+                mbApply: "Apply",
+                waGreeting: "Assalamu alaikum! I would like to receive information about Aisha-Ene Madrasah."
+            }
+        };
+
+        let currentLang = localStorage.getItem('site_lang') || 'kg';
+
+        // ==================== EMAILJS КОНФИГУРАЦИЯСЫ ====================
+        // Анкета маалыматтарын Email менен алуу үчүн:
+        // 1) https://www.emailjs.com сайтында акысыз аккаунт түзүңүз
+        // 2) "Email Services" бөлүмүндө Email Service кошуңуз (мис: Gmail)
+        // 3) "Email Templates" бөлүмүндө Template түзүп, төмөнкү айнымалыларды кошуңуз:
+        //    {{student_name}}, {{dob}}, {{age}}, {{grade}}, {{school}},
+        //    {{address}}, {{parent_name}}, {{parent_phone}}, {{wa_phone}}, {{message}}
+        // 4) Төмөнкү маанилерди өзүңүздүн маалыматыңыз менен алмаштырыңыз:
+        const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';    // Account → API Keys → Public Key
+        const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';    // Email Services → Service ID
+        const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // Email Templates → Template ID
+
+        // EmailJS конфигурацияланганбы?
+        function isEmailJSConfigured() {
+            return !EMAILJS_PUBLIC_KEY.startsWith('YOUR_');
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('site_lang', lang);
+
+            // Toggle language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText.toLowerCase() === lang);
+            });
+
+            const t = translations[lang];
+
+            // SEO Metadata
+            document.getElementById('seo-title').innerText = t.seoTitle;
+            document.getElementById('seo-desc').setAttribute('content', t.seoDesc);
+
+            // Nav
+            document.getElementById('nav-logo-sub').innerText = t.navLogoSub;
+            document.getElementById('nav-home').innerText = t.navHome;
+            document.getElementById('nav-about').innerText = t.navAbout;
+            document.getElementById('nav-why').innerText = t.navWhy;
+            document.getElementById('nav-edu').innerText = t.navEdu;
+            document.getElementById('nav-docs').innerText = t.navDocs;
+            document.getElementById('nav-apply').innerText = t.navApply;
+            document.getElementById('nav-contact').innerText = t.navContact;
+
+            // Mobile Nav
+            document.getElementById('m-nav-home').innerText = t.navHome;
+            document.getElementById('m-nav-about').innerText = t.navAbout;
+            document.getElementById('m-nav-why').innerText = t.navWhy;
+            document.getElementById('m-nav-edu').innerText = t.navEdu;
+            document.getElementById('m-nav-docs').innerText = t.navDocs;
+            document.getElementById('m-nav-apply').innerText = t.navApply;
+            document.getElementById('m-nav-contact').innerText = t.navContact;
+
+            // Hero
+            document.getElementById('hero-keywords').innerText = t.heroKeywords;
+            document.getElementById('hero-subtitle').innerText = t.heroSubtitle;
+            document.getElementById('hero-text').innerText = t.heroText;
+            document.getElementById('hero-btn-apply').innerHTML = t.heroBtnApply;
+            document.getElementById('hero-btn-wa').innerHTML = t.heroBtnWa;
+
+            // About
+            document.getElementById('about-title').innerText = t.aboutTitle;
+            document.getElementById('about-p1').innerText = t.aboutP1;
+            document.getElementById('about-p2').innerText = t.aboutP2;
+
+            // Edu
+            document.getElementById('edu-title').innerText = t.eduTitle;
+            document.getElementById('edu-card1-t').innerText = t.eduCard1T;
+            document.getElementById('edu-card1-d').innerText = t.eduCard1D;
+            document.getElementById('edu-card2-t').innerText = t.eduCard2T;
+            document.getElementById('edu-card2-d').innerText = t.eduCard2D;
+            document.getElementById('edu-card3-t').innerText = t.eduCard3T;
+            document.getElementById('edu-card3-d').innerText = t.eduCard3D;
+
+            // Why
+            document.getElementById('why-title').innerText = t.whyTitle;
+            document.getElementById('why-1-t').innerText = t.why1T;
+            document.getElementById('why-1-d').innerText = t.why1D;
+            document.getElementById('why-2-t').innerText = t.why2T;
+            document.getElementById('why-2-d').innerText = t.why2D;
+            document.getElementById('why-3-t').innerText = t.why3T;
+            document.getElementById('why-3-d').innerText = t.why3D;
+            document.getElementById('why-4-t').innerText = t.why4T;
+            document.getElementById('why-4-d').innerText = t.why4D;
+
+            // Facilities
+            document.getElementById('fac-title').innerText = t.facTitle;
+            document.getElementById('fac-desc').innerText = t.facDesc;
+            document.getElementById('g-1').innerText = t.g1;
+            document.getElementById('g-2').innerText = t.g2;
+            document.getElementById('g-3').innerText = t.g3;
+            document.getElementById('g-4').innerText = t.g4;
+            document.getElementById('g-5').innerText = t.g5;
+            document.getElementById('g-6').innerText = t.g6;
+
+            // Docs
+            document.getElementById('docs-title').innerText = t.docsTitle;
+            document.getElementById('doc-1').innerText = t.doc1;
+            document.getElementById('doc-2').innerText = t.doc2;
+            document.getElementById('doc-3').innerText = t.doc3;
+            document.getElementById('doc-4').innerText = t.doc4;
+            document.getElementById('doc-5').innerText = t.doc5;
+
+            // Form
+            document.getElementById('form-title').innerText = t.formTitle;
+            document.getElementById('lbl-fullname').innerText = t.lblFullname;
+            document.getElementById('lbl-dob').innerText = t.lblDob;
+            document.getElementById('lbl-age').innerText = t.lblAge;
+            document.getElementById('lbl-grade').innerText = t.lblGrade;
+            document.getElementById('lbl-school').innerText = t.lblSchool;
+            document.getElementById('lbl-address').innerText = t.lblAddress;
+            document.getElementById('lbl-parent').innerText = t.lblParent;
+            document.getElementById('lbl-parent-phone').innerText = t.lblParentPhone;
+            document.getElementById('lbl-wa-phone').innerText = t.lblWaPhone;
+            document.getElementById('lbl-msg').innerText = t.lblMsg;
+            document.getElementById('lbl-privacy').innerText = t.lblPrivacy;
+            document.getElementById('btn-submit').innerHTML = t.btnSubmit;
+
+            // Location
+            document.getElementById('loc-title').innerText = t.locTitle;
+            document.getElementById('loc-address').innerText = t.locAddress;
+            document.getElementById('loc-sub').innerText = t.locSub;
+
+            // Contact
+            document.getElementById('contact-title').innerText = t.contactTitle;
+            document.getElementById('c-p1-t').innerText = t.cP1T;
+            document.getElementById('footer-sub').innerText = t.footerSub;
+
+            // Mobile Bottom Bar
+            document.getElementById('mb-call').innerText = t.mbCall;
+            document.getElementById('mb-apply').innerText = t.mbApply;
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const fullname = document.getElementById('fullname').value;
+            const dob = document.getElementById('dob').value;
+            const age = document.getElementById('age').value;
+            const grade = document.getElementById('grade').value;
+            const school = document.getElementById('school').value;
+            const address = document.getElementById('address').value;
+            const parent = document.getElementById('parent').value;
+            const parentPhone = document.getElementById('parentPhone').value;
+            const waPhone = document.getElementById('waPhone').value;
+            const message = document.getElementById('message').value;
+
+            const statusDiv = document.getElementById('formStatus');
+            const submitBtn = document.querySelector('#btn-submit');
+            const originalBtnHtml = submitBtn.innerHTML;
+
+            // Button while sending
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${translations[currentLang].formSending}`;
+            statusDiv.className = 'form-status';
+            statusDiv.style.display = 'none';
+
+            const formData = {
+                student_name: fullname,
+                dob: dob,
+                age: Number(age),
+                grade: grade + '-класс',
+                school: school,
+                address: address,
+                parent_name: parent,
+                parent_phone: parentPhone,
+                wa_phone: waPhone,
+                message: message || '-'
+            };
+
+            // ============ EMAILJS АРКЫЛУУ ЖӨНӨТҮҮ ============
+            if (isEmailJSConfigured()) {
+                emailjs.init(EMAILJS_PUBLIC_KEY);
+
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formData)
+                    .then(() => {
+                        showFormSuccess(statusDiv, submitBtn, originalBtnHtml);
+                    })
+                    .catch((error) => {
+                        console.error('EmailJS катасы:', error);
+                        // EmailJS иштебесе WhatsApp аркылуу резервдик жөнөтүү
+                        sendViaWhatsApp(formData);
+                        showFormSuccess(statusDiv, submitBtn, originalBtnHtml);
+                    });
+            } else {
+                // EmailJS конфигурацияланбаган учурда WhatsApp аркылуу жөнөтөбүз
+                sendViaWhatsApp(formData);
+                showFormSuccess(statusDiv, submitBtn, originalBtnHtml);
+            }
+        }
+
+        // WhatsApp аркылуу резервдик жөнөтүү
+        function sendViaWhatsApp(formData) {
+            const textMsg = `📌 *ЖАҢЫ АНКЕТА (Айша-Эне Медресеси)*\n\n` +
+                `👤 *Окуучу:* ${formData.student_name}\n` +
+                `📅 *Туулган күнү:* ${formData.dob} (${formData.age} жаш)\n` +
+                `🎓 *Бүткөн классы:* ${formData.grade}\n` +
+                `🏫 *Мектеби:* ${formData.school}\n` +
+                `📍 *Дареги:* ${formData.address}\n` +
+                `👨‍👩‍👧 *Ата-энеси:* ${formData.parent_name} (${formData.parent_phone})\n` +
+                `📱 *WhatsApp:* ${formData.wa_phone}\n` +
+                `💬 *Билдирүү:* ${formData.message || '-'}`;
+
+            const encodedMsg = encodeURIComponent(textMsg);
+            const adminWaUrl = `https://wa.me/996707464227?text=${encodedMsg}`;
+
+            setTimeout(() => {
+                window.open(adminWaUrl, '_blank');
+            }, 800);
+        }
+
+        // Ийгиликтүү жөнөтүүдөн кийинки эскертүү
+        function showFormSuccess(statusDiv, submitBtn, originalBtnHtml) {
+            const form = document.getElementById('admissionForm');
+
+            statusDiv.className = 'form-status success';
+            statusDiv.style.display = 'block';
+            statusDiv.innerText = translations[currentLang].formSuccess;
+
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+
+            // 8 секундадан кийин эскертүүнү жашыруу
+            setTimeout(() => {
+                statusDiv.classList.remove('success');
+                statusDiv.style.display = 'none';
+            }, 8000);
+        }
+
+        // Initialize default language
+        document.addEventListener('DOMContentLoaded', () => {
+            switchLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>
